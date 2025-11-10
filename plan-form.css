@@ -1,0 +1,106 @@
+/* === 12. СТИЛІ ДЛЯ МОДАЛЬНОГО ВІКНА (ПЛАНИ) === */
+
+#plan-modal-overlay {
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(93, 64, 55, 0.7); 
+    z-index: 1001; /* Має бути вище, ніж #modal-overlay, якщо вони перекриваються */
+    
+    display: none;
+    opacity: 0; 
+    
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+
+    transition: opacity 0.3s ease;
+}
+
+#plan-modal-overlay.modal-active {
+    display: flex;
+    opacity: 1; 
+}
+
+#plan-modal-content {
+    background: #ffffff;
+    padding: 30px 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    max-width: 550px;
+    width: 100%;
+    position: relative; 
+    
+    transform: translateY(-20px);
+    transition: transform 0.3s ease;
+}
+
+#plan-modal-overlay.modal-active #plan-modal-content {
+    transform: translateY(0);
+}
+
+
+#plan-modal-content h2 {
+    font-size: 2.2rem;
+    margin-top: 0;
+    color: #8c5e40;
+    text-align: left;
+}
+#plan-modal-content p {
+    font-size: 1rem;
+    color: #795548;
+    text-align: left;
+    margin-bottom: 25px;
+}
+
+/* Стилі для самої форми */
+.plan-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    color: #a1887f; /* М'який рожево-коричневий */
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea {
+    font-family: 'Lato', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 1.1rem;
+    color: #5d4037;
+    padding: 12px 15px;
+    border: 1px solid #d7ccc8; /* Світла межа */
+    border-radius: 10px;
+    background: #fdfaf7;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #f28b8b; /* Колір акценту при фокусі */
+    box-shadow: 0 0 8px rgba(242, 139, 139, 0.3);
+}
+
+.form-group textarea {
+    resize: vertical; /* Дозволяємо змінювати розмір по висоті */
+    min-height: 80px;
+}
+
+/* Використовуємо існуючий клас кнопки, але робимо її на всю ширину */
+.plan-form .card-button {
+    margin-top: 10px;
+    width: 100%;
+}

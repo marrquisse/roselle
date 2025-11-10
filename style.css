@@ -1,0 +1,478 @@
+/* === 1. ЗАГАЛЬНІ СТИЛІ ТА СКИДАННЯ === */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(90deg, #fcebeb 0%, #fff7e6 100%); 
+    font-family: 'Lato', 'Helvetica Neue', Arial, sans-serif;
+    color: #5d4037; 
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* === 2. ГОЛОВНИЙ КОНТЕЙНЕР === */
+.container {
+    width: 100%;
+    max-width: 1140px; 
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* === 3. СТИЛІ ДЛЯ ТЕКСТУ === */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', Georgia, serif; 
+    color: #8c5e40; 
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+h1 {
+    font-size: 3.8rem; 
+    text-align: center;
+    margin-top: 40px;
+    font-weight: 700; 
+}
+
+h2 {
+    font-size: 3rem;
+    text-align: center;
+    margin-top: 40px;
+}
+
+.section-subtitle {
+    text-align: center;
+    font-size: 1.1rem;
+    max-width: 700px;
+    margin: 0 auto 40px auto;
+    color: #795548; 
+}
+
+/* === 4. HEADER (Шапка) === */
+.site-header, header {
+    padding: 1rem 0;
+    background: #ffffff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03); 
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.site-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img {
+    height: 40px;
+    width: auto;
+}
+
+.nav-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+}
+
+.hamburger {
+    display: block;
+    position: relative;
+    width: 24px;
+    height: 2px;
+    background: #8d6e63; 
+    transition: background 0.2s ease-out;
+}
+
+.hamburger::before,
+.hamburger::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #8d6e63; 
+    transition: transform 0.2s ease-out;
+}
+
+.hamburger::before {
+    top: -7px; 
+}
+
+.hamburger::after {
+    top: 7px; 
+}
+
+/* === 5. MAIN (Секція послуг) === */
+.services-section {
+    padding-bottom: 40px;
+}
+
+.services-container {
+    display: flex;
+    justify-content: center; 
+    flex-wrap: wrap;         
+    gap: 25px;               
+    margin-top: 130px; 
+}
+
+/* СТИЛІ ДЛЯ ОКРЕМОЇ КАРТКИ */
+.service-card {
+    background: #ffffff; 
+    border-radius: 20px; 
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); 
+    text-align: center;
+    flex-basis: 350px; 
+    position: relative; 
+    padding: 30px; 
+    
+    display: flex;
+    flex-direction: column;
+
+    padding-top: 130px; 
+}
+
+.card-image {
+    position: absolute; 
+    top: -120px; 
+    left: 0;
+    right: 0;
+    margin: 0 auto;     
+    z-index: 2;         
+}
+
+/* Тінь під картинкою */
+.card-image::after {
+    content: '';
+    display: block;
+    margin: 0 auto;
+    width: 100px;
+    height: 10px;
+    background: radial-gradient(ellipse, rgba(0,0,0,0.1) 50%, transparent 80%); 
+    position: relative;
+    top: -15px; 
+    z-index: -1;
+}
+
+.card-image img {
+    margin: 0 auto; 
+    height: 240px;  
+    width: auto;
+    object-fit: contain; 
+}
+
+.card-title {
+    font-size: 1.25rem; 
+    color: #a1887f; 
+}
+
+.card-text {
+    font-size: 1.05rem; 
+    color: #6d4c41; 
+    margin-bottom: 25px;
+    flex-grow: 1; 
+}
+
+/* СТИЛІ ДЛЯ КНОПКИ "MORE" */
+.card-button {
+    display: inline-block;
+    background: linear-gradient(90deg, #f28b8b 0%, #ffab91 100%); 
+    color: #ffffff;
+    padding: 12px 30px;
+    border-radius: 25px; 
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    box-shadow: 0 5px 15px rgba(242, 139, 139, 0.3); 
+    transition: all 0.3s ease;
+    margin-top: auto;
+}
+
+.card-button:hover {
+    transform: translateY(-3px); 
+    box-shadow: 0 8px 20px rgba(242, 139, 139, 0.5); 
+    text-decoration: none;
+}
+
+
+/* === 6. FOOTER (Підвал) === */
+.site-footer {
+    background: #5d4037; 
+    color: #fbe9e7; 
+    padding: 30px 0;
+    text-align: center;
+    margin-top: 60px;
+}
+
+.site-footer p {
+    margin: 0 0 10px 0;
+    font-size: 0.9rem;
+}
+
+.site-footer .freepik-link a {
+    color: #ffe0b2; 
+    font-weight: bold;
+}
+
+/* === 7. АДАПТИВНІСТЬ (Основна) === */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.5rem; 
+    }
+    h2 {
+        font-size: 2.2rem;
+    }
+
+    .services-container {
+        flex-direction: column;
+        align-items: center; 
+        margin-top: 0; 
+    }
+
+    .service-card {
+        flex-basis: 100%;
+        max-width: 400px;
+        margin-top: 130px; 
+    }
+}
+
+/* === 8. СЕКЦІЯ "КОЛЕКЦІЯ" === */
+.collection-section {
+    padding: 60px 0;
+    border-top: 1px solid rgba(140, 94, 64, 0.1); 
+    margin-top: 60px;
+}
+
+.collection-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    gap: 30px;
+}
+
+.collection-item {
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    overflow: hidden; 
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.collection-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+}
+
+.collection-item img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5; 
+    object-fit: cover;
+}
+
+.item-info {
+    padding: 20px 25px;
+}
+
+.item-info h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    color: #8c5e40;
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+}
+
+.item-info p {
+    font-family: 'Lato', sans-serif;
+    color: #795548;
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+/* Адаптивність для "Колекції" */
+@media (max-width: 768px) {
+    .collection-grid {
+        grid-template-columns: 1fr; 
+    }
+}
+
+
+/* === 9. СЕКЦІЯ "ПОДІЇ" === */
+.events-section {
+    padding: 60px 0;
+    border-top: 1px solid rgba(140, 94, 64, 0.1); 
+    margin-top: 60px;
+}
+
+.event-item {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    margin-bottom: 60px;
+}
+
+.event-item.reverse {
+    flex-direction: row-reverse;
+}
+
+.event-image {
+    flex: 1;
+}
+.event-image img {
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.event-text {
+    flex: 1;
+}
+
+.event-text h3 {
+    font-size: 2rem;
+    color: #8c5e40;
+}
+.event-text p {
+    font-size: 1.1rem;
+    color: #6d4c41;
+    margin-bottom: 30px;
+}
+
+/* Адаптивність для "Подій" */
+@media (max-width: 768px) {
+    .event-item,
+    .event-item.reverse {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+
+
+/* === 10. СЕКЦІЯ "АБОНЕМЕНТИ" === */
+.plans-section {
+    padding: 60px 0;
+    border-top: 1px solid rgba(140, 94, 64, 0.1); 
+    margin-top: 60px;
+}
+
+.plans-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 30px;
+    align-items: flex-start; /* Вирівнюємо по верху */
+}
+
+.plan-item {
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    padding: 40px 30px;
+    text-align: center;
+    border: 3px solid transparent;
+    transition: all 0.3s ease;
+    position: relative; 
+    overflow: hidden;
+    /* Змушуємо всі колонки бути однієї висоти */
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.plan-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+}
+
+.plan-item.popular {
+    border-color: #f28b8b; 
+    transform: scale(1.05);
+}
+.plan-item.popular:hover {
+    transform: scale(1.05) translateY(-8px);
+}
+
+.popular-badge {
+    position: absolute;
+    top: 15px;
+    right: -30px;
+    background: #f28b8b;
+    color: white;
+    padding: 5px 30px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    transform: rotate(45deg);
+    z-index: 2;
+}
+
+
+.plan-item h3 {
+    font-size: 1.8rem;
+    color: #8c5e40;
+}
+
+.plan-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    color: #5d4037;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.plan-desc {
+    font-size: 0.9rem;
+    color: #a1887f;
+    margin-bottom: 30px;
+    height: 60px; 
+}
+
+.plan-item ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 30px 0;
+    text-align: left;
+    flex-grow: 1; /* Змушує список рости, відштовхуючи кнопку вниз */
+}
+
+.plan-item li {
+    font-size: 1rem;
+    color: #6d4c41;
+    margin-bottom: 10px;
+    padding-left: 30px;
+    position: relative;
+}
+
+.plan-item li::before {
+    content: '✓';
+    color: #f28b8b; 
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-weight: bold;
+}
+
+/* Адаптивність для "Планів" */
+@media (max-width: 992px) {
+    .plans-grid {
+        grid-template-columns: 1fr;
+    }
+    .plan-item {
+        margin-bottom: 30px;
+    }
+    .plan-item.popular {
+        transform: scale(1); 
+    }
+    .plan-desc {
+        height: auto; 
+    }
+}
