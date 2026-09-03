@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 1. Підключаємо Google Font (Montserrat) для звичайного тексту */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap');
+
+/* 2. Підключаємо MAK для заголовків */
+@font-face {
+  font-family: 'MAK';
+  src: url('/mak.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #ffffff;
+  /* Ставимо Montserrat базовим шрифтом */
+  font-family: 'Montserrat', sans-serif;
+  color: #222222;
+  line-height: 1.6;
+  overflow-x: hidden;
+  font-weight: 300; /* Робимо його тоншим (Light) для елегантності */
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'MAK', Georgia, serif !important;
+  color: #222222;
+  font-weight: 400 !important;
+}
+
+.font-serif {
+  font-family: 'MAK', Georgia, serif !important;
+  font-weight: 400 !important;
+}
+
+.focus-ring {
+  outline: none;
+}
+.focus-ring:focus-visible {
+  outline: 2px solid #8b1538;
+  outline-offset: 3px;
+}
